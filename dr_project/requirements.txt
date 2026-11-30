@@ -1,0 +1,10 @@
+Django>=4.2,<6.0
+numpy
+pandas
+opencv-python
+matplotlib
+seaborn>=0.13
+scikit-learn
+Pillow
+torch
+torchvision

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Training Report{% endblock %}
+{% block content %}
+<h1>Training completed 🎉</h1>
+<div class="card">
+  <h3>Validation classification report</h3>
+  <pre>{{ classification_report }}</pre>
+  <p class="muted">Model saved to <a href="{{ model_path }}">{{ model_path }}</a></p>
+  <a class="btn" href="{% url 'model_evaluation' %}">Evaluate model</a>
+  <a class="btn secondary" href="{% url 'predict' %}">Try prediction</a>
+</div>
+{% endblock %}

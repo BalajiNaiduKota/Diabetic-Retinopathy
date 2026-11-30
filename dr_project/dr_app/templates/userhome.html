@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Welcome, {{ account.username }}</h1>
+<div class="grid">
+  <div class="card"><h3>📊 Dataset Analysis</h3><p class="muted">Class balance, pixel histogram and preprocessing stages.</p><a class="btn" href="{% url 'dataset_analysis' %}">Open</a></div>
+  <div class="card"><h3>🧠 Train Model</h3><p class="muted">WOA hyper-parameter search + SqueezeNet training (slow on CPU).</p><a class="btn" href="{% url 'train_model' %}">Start</a></div>
+  <div class="card"><h3>📈 Model Evaluation</h3><p class="muted">Report, confusion matrix, ROC and PR curves.</p><a class="btn" href="{% url 'model_evaluation' %}">Run</a></div>
+  <div class="card"><h3>📁 Saved Reports</h3><p class="muted">Pre-computed reports from media/evalution/.</p><a class="btn" href="{% url 'evaluation_loader' %}">View</a></div>
+  <div class="card"><h3>🔍 Predict</h3><p class="muted">Upload a fundus image to get a DR grade.</p><a class="btn" href="{% url 'predict' %}">Predict</a></div>
+</div>
+{% endblock %}

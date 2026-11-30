@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dataset Analysis{% endblock %}
+{% block content %}
+<h1>Dataset Analysis</h1>
+{% if not stats %}
+  <div class="card"><p class="muted">No dataset available yet. Place your files as described in <code>media/dataset/README.txt</code>.</p></div>
+{% else %}
+  <div class="grid">
+    <div class="card stat"><b>{{ stats.train }}</b>Train images</div>
+    <div class="card stat"><b>{{ stats.val }}</b>Validation images</div>
+    <div class="card stat"><b>{{ stats.test }}</b>Test images</div>
+    <div class="card stat"><b>{{ stats.classes }}</b>Classes</div>
+    <div class="card stat"><b>{{ stats.imbalance_ratio }}×</b>Imbalance ratio</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Class distribution</h3><img class="plot" src="{{ plots.class }}" alt="Class distribution"></div>
+    <div class="card"><h3>Class percentage</h3><img class="plot" src="{{ plots.percent }}" alt="Class percentage"></div>
+    <div class="card"><h3>Pixel intensity</h3><img class="plot" src="{{ plots.pixel }}" alt="Pixel histogram"></div>
+  </div>
+
+  <h2>Preprocessing pipeline</h2>
+  {% for s in samples %}
+    <div class="card">
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
+        <figure><img src="{{ s.raw }}" alt="raw"><figcaption>Raw</figcaption></figure>
+        <figure><img src="{{ s.gabor }}" alt="gabor"><figcaption>Gabor</figcaption></figure>
+        <figure><img src="{{ s.clahe }}" alt="clahe"><figcaption>CLAHE</figcaption></figure>
+        <figure><img src="{{ s.gaussian }}" alt="gaussian"><figcaption>Gaussian</figcaption></figure>
+        <figure><img src="{{ s.median }}" alt="median"><figcaption>Median</figcaption></figure>
+        <figure><img src="{{ s.bilateral }}" alt="bilateral"><figcaption>Bilateral</figcaption></figure>
+        <figure><img src="{{ s.morph }}" alt="morph"><figcaption>Morph. open</figcaption></figure>
+        <figure><img src="{{ s.segment }}" alt="segment"><figcaption>Segmentation</figcaption></figure>
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

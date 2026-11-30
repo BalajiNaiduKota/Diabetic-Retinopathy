@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Evaluation Result{% endblock %}
+{% block content %}
+<h1>Evaluation Result</h1>
+<div class="grid">
+  <div class="card"><h3>Classification report</h3><pre>{{ classification_report }}</pre></div>
+  <div class="card"><h3>AUC scores</h3><pre>{{ auc_scores }}</pre></div>
+</div>
+<div class="grid">
+  <div class="card"><h3>Confusion matrix</h3><img class="plot" src="{{ MEDIA_URL }}{{ confusion_matrix_img }}" alt="Confusion matrix"></div>
+  <div class="card"><h3>ROC-AUC curve</h3><img class="plot" src="{{ MEDIA_URL }}{{ roc_auc_img }}" alt="ROC AUC"></div>
+</div>
+{% endblock %}

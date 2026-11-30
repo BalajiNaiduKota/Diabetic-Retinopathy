@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Saved Evaluation{% endblock %}
+{% block content %}
+<h1>Saved Evaluation Reports</h1>
+<div class="card">
+  <p class="muted">Loads <code>classification_report.txt</code>, <code>auc_scores.txt</code>, <code>confusion_matrix.png</code> and <code>roc_auc_curve.png</code> from <code>media/evalution/</code>.</p>
+  <a class="btn" href="{% url 'evaluation_result' %}">Load results</a>
+</div>
+{% endblock %}

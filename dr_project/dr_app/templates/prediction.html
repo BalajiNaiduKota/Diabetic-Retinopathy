@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Predict{% endblock %}
+{% block content %}
+<h1>DR Prediction</h1>
+<div class="card" style="max-width:560px">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <label for="image">Retinal fundus image</label>
+    <input id="image" type="file" name="image" accept="image/*" required>
+    <button type="submit">Predict</button>
+  </form>
+</div>
+{% if prediction %}
+  <div class="card" style="max-width:560px">
+    <img class="plot" src="{{ image_url }}" alt="Uploaded image" style="max-height:340px;object-fit:contain">
+    <p class="muted" style="margin-bottom:0">Predicted severity</p>
+    <div class="result">{{ prediction }}</div>
+    <p>Confidence: <b>{{ confidence }}%</b></p>
+    <p class="muted">For research/education only — not a medical diagnosis.</p>
+  </div>
+{% endif %}
+{% endblock %}

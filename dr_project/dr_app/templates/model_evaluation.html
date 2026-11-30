@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Model Evaluation{% endblock %}
+{% block content %}
+<h1>Model Evaluation {% if cached %}<small class="muted">(cached)</small>{% endif %}</h1>
+{% if not report %}
+  <div class="card"><p class="muted">No evaluation results available. Make sure the trained model and dataset are in place.</p></div>
+{% else %}
+  <div class="card stat" style="max-width:260px"><b>{{ accuracy }}</b>Overall accuracy</div>
+  <div class="card">
+    <table>
+      <tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr>
+      {% for r in report %}
+        <tr><td>{{ r.name }}</td><td>{{ r.precision }}</td><td>{{ r.recall }}</td><td>{{ r.f1 }}</td><td>{{ r.support }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Confusion matrix</h3><img class="plot" src="{{ confusion }}" alt="Confusion matrix"></div>
+    <div class="card"><h3>ROC curves</h3><img class="plot" src="{{ roc }}" alt="ROC"></div>
+    <div class="card"><h3>Precision-Recall</h3><img class="plot" src="{{ pr }}" alt="PR"></div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DR Detection{% endblock %}</title>
+  <style>
+    :root { --bg:#0b1220; --card:#131c31; --line:#22304d; --text:#e6edf7; --muted:#8fa0bd; --accent:#00e5ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    a { color:var(--accent); text-decoration:none; }
+    nav { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; padding:14px 28px; background:var(--card); border-bottom:1px solid var(--line); }
+    nav .brand { font-weight:700; font-size:1.1rem; margin-right:auto; color:var(--accent); }
+    nav a { color:var(--text); font-size:.95rem; }
+    nav a:hover { color:var(--accent); }
+    .container { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; margin-bottom:20px; }
+    h1,h2,h3 { margin-top:0; }
+    .muted { color:var(--muted); }
+    .btn, button { display:inline-block; background:var(--accent); color:#00222a; border:0; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer; font-size:.95rem; }
+    .btn.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+    input, select { width:100%; padding:10px 12px; margin:6px 0 14px; background:#0b1220; color:var(--text); border:1px solid var(--line); border-radius:8px; font-size:1rem; }
+    label { font-size:.9rem; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .stat { text-align:center; } .stat b { display:block; font-size:1.8rem; color:var(--accent); }
+    .narrow { max-width:440px; margin:30px auto; }
+    img.plot { width:100%; border-radius:8px; background:#fff; }
+    figure { margin:0; } figcaption { font-size:.8rem; color:var(--muted); text-align:center; margin-top:4px; }
+    figure img { width:100%; border-radius:6px; }
+    table { width:100%; border-collapse:collapse; } th,td { padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; }
+    th { color:var(--muted); font-weight:600; font-size:.85rem; text-transform:uppercase; }
+    pre { background:#0b1220; border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:.9rem; }
+    .messages { margin-bottom:18px; }
+    .msg { padding:12px 16px; border-radius:8px; margin-bottom:8px; border:1px solid var(--line); background:var(--card); }
+    .msg.success { border-color:#2e9e5b; color:#8be0ae; } .msg.error { border-color:#d9534f; color:#ff9a96; } .msg.warning { border-color:#e0a030; color:#f2cb86; }
+    .errorlist { list-style:none; padding:0; margin:-8px 0 12px; color:#ff9a96; font-size:.85rem; }
+    .result { font-size:1.6rem; color:var(--accent); font-weight:700; }
+    .hero { text-align:center; padding:60px 10px; } .hero h1 { font-size:2.3rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="{% url 'base' %}">👁 DR Detection</a>
+    {% if request.session.user_id %}
+      <a href="{% url 'userhome' %}">Home</a>
+      <a href="{% url 'dataset_analysis' %}">Dataset</a>
+      <a href="{% url 'train_model' %}">Train</a>
+      <a href="{% url 'model_evaluation' %}">Evaluation</a>
+      <a href="{% url 'evaluation_loader' %}">Saved Reports</a>
+      <a href="{% url 'predict' %}">Predict</a>
+      <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+      <a href="{% url 'userlogin' %}">Login</a>
+      <a href="{% url 'userregister' %}">Register</a>
+    {% endif %}
+  </nav>
+  <main class="container">
+    {% if messages %}
+      <div class="messages">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>
+    {% endif %}
+    {% block content %}
+      <div class="hero">
+        <h1>Diabetic Retinopathy Detection</h1>
+        <p class="muted">Upload a retinal fundus image and classify DR severity with an optimized SqueezeNet model.</p>
+        <p>
+          {% if request.session.user_id %}
+            <a class="btn" href="{% url 'predict' %}">Start prediction</a>
+          {% else %}
+            <a class="btn" href="{% url 'userlogin' %}">Login</a>
+            <a class="btn secondary" href="{% url 'userregister' %}">Register</a>
+          {% endif %}
+        </p>
+      </div>
+    {% endblock %}
+  </main>
+</body>
+</html>
